@@ -1,150 +1,130 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <title>Registro Producción - Hebratech</title>
-    
-    <link href="('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap')" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Producción</title>
 
-    <style>
-        /* Mantenemos el estilo que te gustó */
-        * {
-            font-family: 'Graduate', serif;
-        }
+<link href="https://fonts.googleapis.com/css2?family=Graduate&display=swap" rel="stylesheet">
 
-        body {
-            background-color: #f8f9fa;
-            margin: 40px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
+<style>
+*{font-family:'Graduate',serif;box-sizing:border-box;}
 
-        h2 {
-            color: #333;
-            text-align: center;
-        }
+body{
+margin:0;
+background:#f4f7f6;
 
-        form {
-            width: 450px; /* Un poco más ancho para los campos de costo */
-            background: white;
-            padding: 25px;
-            border-radius: 10px;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-        }
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+}
 
-        label {
-            display: block;
-            margin-top: 15px;
-            font-weight: bold;
-            font-size: 0.9em;
-        }
+.container{
+width:95%;
+max-width:1200px;
+}
 
-        input, select, textarea {
-            width: 100%;
-            padding: 8px;
-            margin-top: 5px;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-            box-sizing: border-box;
-        }
+fieldset{
+border:2px solid #01638a;
+border-radius:15px;
+padding:50px;
+background:white;
 
-        button {
-            margin-top: 25px;
-            padding: 12px;
-            width: 100%;
-            background-color: #01638a;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            font-weight: bold;
-            transition: 0.3s;
-        }
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:25px;
+}
 
-        button:hover {
-            background-color: #3498db;
-        }
+legend{
+grid-column:span 2;
+font-size:32px;
+color:#01638a;
+font-weight:bold;
+}
 
-        a {
-            margin-top: 20px;
-            text-decoration: none;
-            color: #01638a;
-            font-weight: bold;
-        }
+label{display:block;margin-bottom:5px;}
 
-        .row {
-            display: flex;
-            gap: 10px;
-        }
+input,select,textarea{
+width:100%;
+padding:18px;
+border-radius:8px;
+border:1px solid #ccc;
+font-size:16px;
+}
 
-        .row div {
-            flex: 1;
-        }
-    </style>
+textarea{min-height:120px;}
+
+.full{grid-column:span 2;}
+
+input[type="submit"]{
+background:#01638a;
+color:white;
+border:none;
+font-size:18px;
+cursor:pointer;
+}
+
+.volver-link{
+display:block;
+text-align:center;
+margin-top:20px;
+color:#01638a;
+font-weight:bold;
+text-decoration:none;
+}
+
+@media(max-width:800px){
+fieldset{grid-template-columns:1fr;}
+.full{grid-column:span 1;}
+}
+</style>
 </head>
+
 <body>
 
-    <h2>Registro de Producción</h2>
+<div class="container">
+<form>
 
-    <form action="guardar_produccion.php" method="POST">
+<fieldset>
+<legend>PRODUCCIÓN</legend>
 
-        <div class="row">
-            <div>
-                <label for="idOrden">ID Orden</label>
-                <input type="number" id="idOrden" name="idOrden" required>
-            </div>
-            <div>
-                <label for="idProducto">ID Producto</label>
-                <input type="number" id="idProducto" name="idProducto" required>
-            </div>
-        </div>
+<div>
+<label>ID Producción</label>
+<input type="number">
+</div>
 
-        <label for="descripcion">Descripción</label>
-        <input type="text" id="descripcion" name="descripcion" placeholder="Detalles de la producción" required>
+<div>
+<label>Producto</label>
+<input type="text">
+</div>
 
-        <label for="cantidadRequerida">Cantidad Requerida</label>
-        <input type="number" id="cantidadRequerida" name="cantidadRequerida" required>
+<div>
+<label>Cantidad</label>
+<input type="number">
+</div>
 
-        <div class="row">
-            <div>
-                <label for="fechaInicio">Fecha Inicio</label>
-                <input type="date" id="fechaInicio" name="fechaInicio" required>
-            </div>
-            <div>
-                <label for="fechaEstimadaFin">Fecha Estimada Fin</label>
-                <input type="date" id="fechaEstimadaFin" name="fechaEstimadaFin" required>
-            </div>
-        </div>
+<div>
+<label>Estado</label>
+<select>
+<option>En proceso</option>
+<option>Finalizado</option>
+</select>
+</div>
 
-        <label for="fechaRealFin">Fecha Real Fin</label>
-        <input type="date" id="fechaRealFin" name="fechaRealFin">
+<div class="full">
+<label>Observaciones</label>
+<textarea></textarea>
+</div>
 
-        <div class="row">
-            <div>
-                <label for="costoEstimado">Costo Estimado</label>
-                <input type="number" step="0.01" id="costoEstimado" name="costoEstimado" required>
-            </div>
-            <div>
-                <label for="costoReal">Costo Real</label>
-                <input type="number" step="0.01" id="costoReal" name="costoReal">
-            </div>
-        </div>
+<input type="submit" value="Guardar Producción" class="full">
 
-        <label for="estado">Estado de Producción</label>
-        <select id="estado" name="estado" required>
-            <option value="">Seleccione...</option>
-            <option value="Planificada">Planificada</option>
-            <option value="En Proceso">En Proceso</option>
-            <option value="Completada">Completada</option>
-            <option value="Cancelada">Cancelada</option>
-        </select>
+</fieldset>
 
-        <button type="submit">Guardar Producción</button>
+</form>
 
-    </form>
-
-    <a href="../index.html">Volver al inicio</a>
+<a href="../index.html" class="volver-link">Volver al menú</a>
+</div>
 
 </body>
 </html>

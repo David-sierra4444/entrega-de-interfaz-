@@ -1,138 +1,127 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <title>Registro de Materiales - Hebratech</title>
-    
-    <link href="('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap')" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Materiales</title>
 
-    <style>
-        * {
-            font-family: 'Graduate', serif;
-            box-sizing: border-box;
-        }
+<link href="https://fonts.googleapis.com/css2?family=Graduate&display=swap" rel="stylesheet">
 
-        body {
-            background: #f2f2f2;
-            margin: 0;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            min-height: 100vh;
-            justify-content: center;
-        }
+<style>
+*{font-family:'Graduate',serif;box-sizing:border-box;}
 
-        .container {
-            width: 450px;
-            background: white;
-            padding: 25px;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-            border-top: 5px solid #01638a;
-        }
+body{
+margin:0;
+background:#f4f7f6;
 
-        h2 {
-            text-align: center;
-            margin-top: 0;
-            color: #01638a;
-            font-size: 1.5rem;
-        }
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+}
 
-        label {
-            font-weight: bold;
-            display: block;
-            margin-top: 15px;
-            font-size: 0.85rem;
-        }
+.container{
+width:95%;
+max-width:1200px;
+}
 
-        input, textarea, select {
-            width: 100%;
-            padding: 10px;
-            margin-top: 5px;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-            font-size: 14px;
-        }
+fieldset{
+border:2px solid #01638a;
+border-radius:15px;
+padding:50px;
+background:white;
 
-        /* Fila para campos pequeños */
-        .row {
-            display: flex;
-            gap: 10px;
-        }
-        .row div {
-            flex: 1;
-        }
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:25px;
+}
 
-        button {
-            width: 100%;
-            margin-top: 25px;
-            background-color: #01638a;
-            color: white;
-            padding: 12px;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-            font-weight: bold;
-            font-size: 1rem;
-            transition: 0.3s;
-        }
+legend{
+grid-column:span 2;
+font-size:32px;
+color:#01638a;
+font-weight:bold;
+}
 
-        button:hover {
-            background-color: #3498db;
-        }
+label{display:block;margin-bottom:5px;}
 
-        .volver-link {
-            display: block;
-            text-align: center;
-            text-decoration: none;
-            color: #01638a;
-            margin-top: 20px;
-            font-weight: bold;
-        }
-    </style>
+input,textarea{
+width:100%;
+padding:18px;
+border-radius:8px;
+border:1px solid #ccc;
+font-size:16px;
+}
+
+textarea{min-height:120px;}
+
+.full{grid-column:span 2;}
+
+input[type="submit"]{
+background:#01638a;
+color:white;
+border:none;
+font-size:18px;
+cursor:pointer;
+}
+
+.volver-link{
+display:block;
+text-align:center;
+margin-top:20px;
+color:#01638a;
+font-weight:bold;
+text-decoration:none;
+}
+
+@media(max-width:800px){
+fieldset{grid-template-columns:1fr;}
+.full{grid-column:span 1;}
+}
+</style>
 </head>
 
 <body>
 
-    <div class="container">
-        <h2> MATERIALES</h2>
+<div class="container">
+<form>
 
-        <form action="procesar_material.php" method="post">
-            
-            <label>Nombre del material:</label>
-            <input type="text" name="nombreMaterial" placeholder="Ej: Tela de Algodón" required>
+<fieldset>
+<legend>REGISTRO DE MATERIALES</legend>
 
-            <label>Descripción:</label>
-            <textarea name="descripcion" rows="2" placeholder="Detalles técnicos del material..."></textarea>
+<div>
+<label>ID Material</label>
+<input type="number">
+</div>
 
-            <div class="row">
-                <div>
-                    <label>Stock Actual:</label>
-                    <input type="number" name="stockActual" step="0.01" min="0" required>
-                </div>
-                <div>
-                    <label>Stock Mínimo:</label>
-                    <input type="number" name="stockMinimo" step="0.01" min="0" required>
-                </div>
-            </div>
+<div>
+<label>Nombre</label>
+<input type="text">
+</div>
 
-            <div class="row">
-                <div>
-                    <label>Unidad Base:</label>
-                    <input type="text" name="unidadBase" placeholder="Ej: Metros, Rollos" required>
-                </div>
-                <div>
-                    <label>Costo Unitario:</label>
-                    <input type="number" name="costoUnitario" step="0.01" min="0" required>
-                </div>
-            </div>
+<div>
+<label>Cantidad</label>
+<input type="number">
+</div>
 
-            <button type="submit">Guardar Material</button>
-        </form>
-    </div>
-    
-    <a href="../index.html" class="volver-link">Volver al menú</a>
+<div>
+<label>Proveedor</label>
+<input type="text">
+</div>
+
+<div class="full">
+<label>Descripción</label>
+<textarea></textarea>
+</div>
+
+<input type="submit" value="Guardar Material" class="full">
+
+</fieldset>
+
+</form>
+
+<a href="../index.html" class="volver-link">Volver al menú</a>
+</div>
 
 </body>
 </html>

@@ -1,159 +1,143 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Registro de Incidencias - Hebratech</title>
-    
-    <link href="('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap')" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Incidencias</title>
 
-    <style>
-        /* Mantenemos el CSS que te gustó */
-        * {
-            font-family: 'Graduate', serif;
-            box-sizing: border-box;
-        }
+<link href="https://fonts.googleapis.com/css2?family=Graduate&display=swap" rel="stylesheet">
 
-        body {
-            background-color: #f4f7f6;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            margin: 0;
-            padding: 20px;
-        }
+<style>
+*{font-family:'Graduate',serif;box-sizing:border-box;}
 
-        form {
-            width: 100%;
-            max-width: 450px;
-        }
+body{
+margin:0;
+background:#f4f7f6;
 
-        fieldset {
-            background-color: white;
-            border: 2px solid #01638a;
-            border-radius: 12px;
-            padding: 20px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-        }
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+}
 
-        legend {
-            font-size: 22px;
-            font-weight: bold;
-            color: #01638a;
-            padding: 0 10px;
-            background-color: white;
-            border-radius: 5px;
-        }
+.container{
+width:95%;
+max-width:1200px;
+}
 
-        p {
-            margin-bottom: 15px;
-        }
+fieldset{
+border:2px solid #01638a;
+border-radius:15px;
+padding:50px;
+background:white;
 
-        label {
-            display: block;
-            margin-bottom: 5px;
-            font-size: 0.9rem;
-            color: #333;
-        }
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:25px;
+}
 
-        input, select, textarea {
-            width: 100%;
-            padding: 10px;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-            font-size: 1rem;
-            transition: border-color 0.3s;
-        }
+legend{
+grid-column:span 2;
+font-size:32px;
+color:#01638a;
+font-weight:bold;
+}
 
-        textarea {
-            resize: vertical;
-            min-height: 80px;
-        }
+label{display:block;margin-bottom:5px;}
 
-        input:focus, select:focus, textarea:focus {
-            border-color: #3498db;
-            outline: none;
-        }
+input,select,textarea{
+width:100%;
+padding:18px;
+border-radius:8px;
+border:1px solid #ccc;
+font-size:16px;
+}
 
-        input[type="submit"] {
-            background-color: #01638a;
-            color: white;
-            border: none;
-            cursor: pointer;
-            font-weight: bold;
-            margin-top: 10px;
-            padding: 12px;
-            transition: background 0.3s;
-        }
+textarea{min-height:120px;}
 
-        input[type="submit"]:hover {
-            background-color: #3498db;
-        }
+.full{grid-column:span 2;}
 
-        .volver-link {
-            display: block;
-            text-align: center;
-            margin-top: 20px;
-            text-decoration: none;
-            color: #01638a;
-            font-weight: bold;
-        }
-    </style>
+input[type="submit"]{
+background:#01638a;
+color:white;
+border:none;
+font-size:18px;
+cursor:pointer;
+}
+
+input[type="submit"]:hover{background:#3498db;}
+
+.volver-link{
+display:block;
+text-align:center;
+margin-top:20px;
+color:#01638a;
+font-weight:bold;
+text-decoration:none;
+}
+
+@media(max-width:800px){
+fieldset{grid-template-columns:1fr;}
+.full{grid-column:span 1;}
+}
+</style>
 </head>
+
 <body>
 
-    <form action="procesar_incidencia.php" method="POST">
-        <fieldset>
-            <legend>REGISTRO DE INCIDENCIAS</legend>
-            
-            <p>
-                <label>ID Operario:</label>
-                <input type="number" name="idOperario" placeholder="Ej: 101" required/>
-            </p>
+<div class="container">
+<form action="procesar_incidencia.php" method="POST">
 
-            <p>
-                <label>Tipo de Incidencia:</label>
-                <input type="text" name="tipoIncidencia" placeholder="Ej: Fallo técnico, Ausencia..." required/>
-            </p>
+<fieldset>
+<legend>REGISTRO DE INCIDENCIAS</legend>
 
-            <p>
-                <label>Descripción:</label>
-                <textarea name="descripcion" placeholder="Detalles de lo sucedido..."></textarea>
-            </p>
+<div>
+<label>ID Operario</label>
+<input type="number" name="idOperario" required>
+</div>
 
-            <p>
-                <label>Periodo Evaluado:</label>
-                <input type="text" name="periodoEvaluado" placeholder="Ej: Abril 2026" required/>
-            </p>
+<div>
+<label>Tipo de Incidencia</label>
+<input type="text" name="tipoIncidencia" required>
+</div>
 
-            <p>
-                <label>Estado:</label>
-                <select name="estado" required>
-                    <option value="">Seleccione estado...</option>
-                    <option value="Activo">Activo</option>
-                    <option value="En Revisión">En Revisión</option>
-                    <option value="Resuelto">Resuelto</option>
-                </select>
-            </p>
+<div class="full">
+<label>Descripción</label>
+<textarea name="descripcion"></textarea>
+</div>
 
-            <p>
-                <label>Fecha Generación:</label>
-                <input type="date" name="fechaGeneracion" required/>
-            </p>
+<div>
+<label>Periodo</label>
+<input type="text" name="periodoEvaluado">
+</div>
 
-            <p>
-                <label>Fecha Revisión:</label>
-                <input type="date" name="fechaRevision"/>
-            </p>
+<div>
+<label>Estado</label>
+<select name="estado">
+<option>Activo</option>
+<option>En revisión</option>
+<option>Resuelto</option>
+</select>
+</div>
 
-            <input type="submit" value="Guardar Incidencia">
-        </fieldset>
-    </form>
+<div>
+<label>Fecha Generación</label>
+<input type="date" name="fechaGeneracion">
+</div>
 
-    <a href="../index.html" class="volver-link">Volver al menú</a>
+<div>
+<label>Fecha Revisión</label>
+<input type="date" name="fechaRevision">
+</div>
+
+<input type="submit" value="Guardar Incidencia" class="full">
+
+</fieldset>
+
+</form>
+
+<a href="../index.html" class="volver-link">Volver al menú</a>
+</div>
 
 </body>
 </html>
